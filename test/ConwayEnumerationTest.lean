@@ -96,6 +96,9 @@ def main : IO UInt32 := do
   -- diagrams
   check "a bad PD code is refused" ((Diagram.ofPD #[#[1, 2, 3, 4]]).isNone &&
     (Diagram.ofPD #[#[1, 1, 2]]).isNone)
+  check "a PD code that is not planar or not connected is refused"
+    ((Diagram.ofPD #[#[1, 2, 1, 2]]).isNone && (Diagram.ofPD #[]).isNone &&
+      (Diagram.ofPD (trefoil ++ trefoil.map (·.map (· + 6)))).isNone)
   check "PD codes survive a round trip" (samples.all fun D => (get D.toPD).code == D.code)
   check "the code does not see the mirror image" (samples.all fun D => D.mirror.code == D.code)
   check "alternating diagrams are recognized"
@@ -165,6 +168,22 @@ def main : IO UInt32 := do
         (links.count c (·.profile.components != 1) == expected)
   check "the link census has the same knots" ((List.range 10).all fun c =>
     links.count c (·.profile.components == 1) == knots.count c)
+
+  -- `--match`: only the selected list counts
+  let knot := "3_1 [[1,5,2,4],[3,1,4,6],[5,3,6,2]]"
+  let knot4 := "4_1 [[4,2,5,1],[8,6,1,5],[6,3,7,4],[2,7,3,8]]"
+  let hopf := "L2a1 {{4, 1, 3, 2}, {2, 3, 1, 4}}"
+  let small ← census false 3 fun _ _ => pure ()
+  let isLink (L : Link) := L.profile.components != 1
+  let problems keep lines := (small.matchLines keep lines).2.size
+  check "match: the right list passes, with blank lines" (problems isLink #[hopf, ""] == 0 &&
+    problems (!isLink ·) #[knot] == 0 && problems (fun _ => true) #[hopf, knot] == 0)
+  check "match: a knot in a list of links fails" (problems isLink #[hopf, knot, knot] == 2)
+  check "match: a link in a list of knots fails" (problems (!isLink ·) #[knot, hopf] == 1)
+  check "match: a knot above the bound fails" (problems (!isLink ·) #[knot, knot4] == 1)
+  check "match: a repeated entry fails" (problems isLink #[hopf, hopf] == 1)
+  check "match: a missing entry fails" (problems isLink #[] == 1)
+  check "match: bad codes fail" (problems isLink #[hopf, "bad [[1,2,3]]", "v [[1,2,1,2]]", "x"] == 3)
 
   let n ← failures.get
   IO.println (if n == 0 then "All tests passed." else s!"{n} tests failed.")

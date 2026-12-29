@@ -6640,6 +6640,7 @@
    "ConwayEnumeration.Census.count",
    "ConwayEnumeration.Census.find?",
    "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.Census.matchLines",
    "ConwayEnumeration.Census.step",
    "ConwayEnumeration.census"
   ],
@@ -6865,6 +6866,35 @@
    "ConwayEnumeration.invariantGroups"
   ],
   "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.matchLines"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.matchLines",
+  "name": "ConwayEnumeration.Census.matchLines",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 313,
+  "endLine": 332,
+  "statement": "def Census.matchLines (S : Census) (keep : Link → Bool) (lines : Array String) :\n    Array (String × Nat) × Array String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Link",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.parseNamedPD",
+   "ConwayEnumeration.Census.identify"
+  ],
+  "proofDeps": [],
   "usedBy": [],
   "depth": null,
   "extracted": false
@@ -6993,6 +7023,7 @@
    "ConwayEnumeration.hopfShadow",
    "ConwayEnumeration.moveClass",
    "ConwayEnumeration.nextShadows",
+   "ConwayEnumeration.parseNamedPD",
    "ConwayEnumeration.primeShadows"
   ],
   "depth": null,
@@ -7312,8 +7343,8 @@
   "kind": "def",
   "file": "src/ConwayEnumeration/Diagram.lean",
   "module": "Diagram",
-  "line": 330,
-  "endLine": 338,
+  "line": 331,
+  "endLine": 341,
   "statement": "def ofPD (pd : Array (Array Nat)) : Option Diagram",
   "variables": [],
   "truncated": false,
@@ -7326,7 +7357,9 @@
    "ConwayEnumeration.Diagram.size"
   ],
   "proofDeps": [],
-  "usedBy": [],
+  "usedBy": [
+   "ConwayEnumeration.parseNamedPD"
+  ],
   "depth": null,
   "extracted": false
  },
@@ -7434,6 +7467,7 @@
    "ConwayEnumeration.Census.addComposites",
    "ConwayEnumeration.Census.addLink",
    "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.Census.matchLines",
    "ConwayEnumeration.Census.step",
    "ConwayEnumeration.Diagram.alternate",
    "ConwayEnumeration.Diagram.code",
@@ -7523,8 +7557,8 @@
   "kind": "def",
   "file": "src/ConwayEnumeration/Diagram.lean",
   "module": "Diagram",
-  "line": 342,
-  "endLine": 353,
+  "line": 345,
+  "endLine": 356,
   "statement": "def toPD (D : Diagram) : Array (Array Nat)",
   "variables": [],
   "truncated": false,
@@ -7922,7 +7956,8 @@
   "usedBy": [
    "ConwayEnumeration.Census",
    "ConwayEnumeration.Census.addLink",
-   "ConwayEnumeration.Census.count"
+   "ConwayEnumeration.Census.count",
+   "ConwayEnumeration.Census.matchLines"
   ],
   "depth": null,
   "extracted": false
@@ -9047,8 +9082,8 @@
   "kind": "def",
   "file": "src/ConwayEnumeration/Census.lean",
   "module": "Census",
-  "line": 304,
-  "endLine": 306,
+  "line": 336,
+  "endLine": 338,
   "statement": "def expectedKnots : List (Nat × Nat × Nat)",
   "variables": [],
   "truncated": false,
@@ -9068,8 +9103,8 @@
   "kind": "def",
   "file": "src/ConwayEnumeration/Census.lean",
   "module": "Census",
-  "line": 313,
-  "endLine": 315,
+  "line": 345,
+  "endLine": 347,
   "statement": "def expectedLinks : List (Nat × Nat × Nat)",
   "variables": [],
   "truncated": false,
@@ -9402,6 +9437,31 @@
   "usedBy": [
    "ConwayEnumeration.Census.products",
    "ConwayEnumeration.mirrorBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.parseNamedPD",
+  "name": "ConwayEnumeration.parseNamedPD",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 303,
+  "endLine": 308,
+  "statement": "def parseNamedPD (line : String) : String × Option Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.ofPD"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.matchLines"
   ],
   "depth": null,
   "extracted": false

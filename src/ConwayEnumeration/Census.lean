@@ -299,6 +299,38 @@ def Census.identify (S : Census) (D : Diagram) : Option Nat :=
   | some i => some i
   | none => S.find? (.of invariantGroups D)
 
+/-- One line of a match file: a name, a space, and a PD code with any brackets. -/
+def parseNamedPD (line : String) : String × Option Diagram :=
+  let words := line.splitOn " "
+  let numbers := ((" ".intercalate words.tail!).map fun c => if c.isDigit then c else ' ').splitOn " "
+    |>.filterMap (·.toNat?)
+  let rows := (Array.range (numbers.length / 4)).map fun i => ((numbers.drop (4 * i)).take 4).toArray
+  (words.head!, if numbers.length % 4 == 0 then Diagram.ofPD rows else none)
+
+/-- Compare the links that `keep` selects with the lines of a match file. The result is the
+    list of matches (name and place in `links`) and the list of problems. There is no problem
+    exactly when the lines and the selected links are one-to-one. -/
+def Census.matchLines (S : Census) (keep : Link → Bool) (lines : Array String) :
+    Array (String × Nat) × Array String := Id.run do
+  let mut names : Array (Array String) := Array.replicate S.links.size #[]
+  let mut found := #[]
+  let mut problems := #[]
+  for line in lines do
+    if line.trimAscii.isEmpty then continue
+    let (name, D?) := parseNamedPD line
+    let some D := D? | problems := problems.push s!"{name}: not a PD code of a connected diagram"
+    -- `S` can have links that are not selected, for example the knots in a list of links
+    match (S.identify D).filter fun i => keep S.links[i]! with
+    | none => problems := problems.push s!"{name}: not in the list"
+    | some i =>
+      found := found.push (name, i)
+      names := names.modify i (·.push name)
+  for L in S.links, ns in names do
+    if keep L && ns.size != 1 then
+      problems := problems.push
+        s!"{L.notation'} ({L.crossings} crossings) matches {ns.size} entries: {ns}"
+  return (found, problems)
+
 /-- Prime knots up to mirror image: crossings, alternating, not alternating
     (OEIS A002863; Hoste, Thistlethwaite and Weeks 1998). -/
 def expectedKnots : List (Nat × Nat × Nat) :=

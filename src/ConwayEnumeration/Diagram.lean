@@ -326,7 +326,8 @@ def splitUnion (D E : Diagram) : Diagram :=
   ⟨#[(0, c), (c + 2, c + 4), (c + 6, d'), (m, c + 1), (c + 3, c + 7), (c + 5, e')].foldl
     (fun adj (a, b) => (adj.set! a b).set! b a) adj⟩
 
-/-- A PD code: one `[a, b, c, d]` for each crossing, counterclockwise from an under end. -/
+/-- A PD code: one `[a, b, c, d]` for each crossing, counterclockwise from an under end. The
+    result is `none` if this is not a connected diagram on the sphere. -/
 def ofPD (pd : Array (Array Nat)) : Option Diagram := Id.run do
   let ends := pd.flatten
   if pd.any (·.size != 4) then return none
@@ -335,7 +336,9 @@ def ofPD (pd : Array (Array Nat)) : Option Diagram := Id.run do
     let hits := (Array.range ends.size).filter fun e => e != d && ends[e]! == ends[d]!
     if hits.size != 1 then return none
     adj := adj.push hits[0]!
-  return some ⟨adj⟩
+  let D : Diagram := ⟨adj⟩
+  -- Euler's formula
+  return if D.size > 0 && D.faces.2 == D.size + 2 then some D else none
 
 /-- The PD code of a diagram: edges are numbered along the components, and each crossing
     starts at the end where the under strand comes in. -/

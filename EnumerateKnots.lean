@@ -79,31 +79,13 @@ def runRational (o : Options) : IO UInt32 := do
     IO.println "Check passed: all counts agree with the 2-bridge table."
   return 0
 
-/-- Compare the census with named PD codes. -/
+/-- Compare the list with the named PD codes in a file. -/
 def runMatch (S : Census) (keep : Link → Bool) (file : String) : IO Bool := do
-  let mut names : Array (Array String) := Array.replicate S.links.size #[]
-  let mut ok := true
-  let mut total := 0
-  for line in (← IO.FS.lines file) do
-    if line.trimAscii.isEmpty then continue
-    total := total + 1
-    let (name, code) := ((line.splitOn " ").head!, " ".intercalate (line.splitOn " ").tail!)
-    let numbers := (code.map fun c => if c.isDigit then c else ' ').splitOn " "
-      |>.filterMap (·.toNat?)
-    let rows := (Array.range (numbers.length / 4)).map fun i => ((numbers.drop (4 * i)).take 4).toArray
-    let D? := if numbers.length % 4 == 0 && !numbers.isEmpty then Diagram.ofPD rows else none
-    let some D := D? | ok := false; IO.eprintln s!"{name}: not a PD code"
-    match S.identify D with
-    | none => ok := false; IO.eprintln s!"{name}: not in the list"
-    | some i =>
-      IO.println s!"  {name} = {S.links[i]!.notation'}"
-      names := names.modify i (·.push name)
-  for L in S.links, ns in names do
-    if keep L && ns.size != 1 then
-      ok := false
-      IO.eprintln s!"{L.notation'} ({L.crossings} crossings) matches {ns.size} entries: {ns}"
-  if ok then IO.println s!"Match passed: {total} entries, one-to-one."
-  return ok
+  let (found, problems) := S.matchLines keep (← IO.FS.lines file)
+  for (name, i) in found do IO.println s!"  {name} = {S.links[i]!.notation'}"
+  for p in problems do IO.eprintln s!"Match failed: {p}"
+  if problems.isEmpty then IO.println s!"Match passed: {found.size} entries, one-to-one."
+  return problems.isEmpty
 
 /-- The full census of knots or links. -/
 def runCensus (o : Options) : IO UInt32 := do
