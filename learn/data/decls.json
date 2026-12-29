@@ -6471,6 +6471,787 @@
   "extracted": false
  },
  {
+  "id": "ConwayEnumeration.Frac",
+  "name": "ConwayEnumeration.Frac",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 18,
+  "endLine": 21,
+  "statement": "structure Frac where\n  num : Int\n  den : Nat\n  deriving DecidableEq, Repr, Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.add",
+   "ConwayEnumeration.Frac.instance_72",
+   "ConwayEnumeration.Frac.inv?",
+   "ConwayEnumeration.Frac.numAbs",
+   "ConwayEnumeration.Frac.ofContinuedFraction",
+   "ConwayEnumeration.Frac.ofIntNat",
+   "ConwayEnumeration.Frac.ofInts",
+   "ConwayEnumeration.Frac.toString",
+   "ConwayEnumeration.evalPositiveCF"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.add",
+  "name": "ConwayEnumeration.Frac.add",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 50,
+  "endLine": 51,
+  "statement": "def add (a b : Frac) : Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofIntNat"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.instance_72",
+  "name": "ConwayEnumeration.Frac.instance_72",
+  "kind": "instance",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 72,
+  "endLine": 73,
+  "statement": "instance : ToString Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.toString"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.inv?",
+  "name": "ConwayEnumeration.Frac.inv?",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 45,
+  "endLine": 47,
+  "statement": "def inv? (f : Frac) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofInts"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.numAbs",
+  "name": "ConwayEnumeration.Frac.numAbs",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 54,
+  "endLine": 54,
+  "statement": "def numAbs (f : Frac) : Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofContinuedFraction",
+  "name": "ConwayEnumeration.Frac.ofContinuedFraction",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 57,
+  "endLine": 66,
+  "statement": "def ofContinuedFraction : List Int → Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Int",
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofIntNat",
+   "ConwayEnumeration.Frac.inv?",
+   "ConwayEnumeration.Frac.add"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.evalPositiveCF"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofIntNat",
+  "name": "ConwayEnumeration.Frac.ofIntNat",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 38,
+  "endLine": 42,
+  "statement": "def ofIntNat (n : Int) (d : Nat) : Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat",
+   "Nat.gcd"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.add",
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofInts",
+  "name": "ConwayEnumeration.Frac.ofInts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 26,
+  "endLine": 35,
+  "statement": "def ofInts (n d : Int) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Option",
+   "Int.gcd"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.inv?"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.toString",
+  "name": "ConwayEnumeration.Frac.toString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 69,
+  "endLine": 70,
+  "statement": "def toString (f : Frac) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.instance_72"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot",
+  "name": "ConwayEnumeration.RationalPrimeKnot",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 96,
+  "endLine": 103,
+  "statement": "structure RationalPrimeKnot where\n  /-- Crossing number (minimal positive-CF length sum). -/\n  crossingNumber : Nat\n  /-- Schubert key `(p, q)`. -/\n  key : SchubertKey\n  /-- One positive continued-fraction notation of that crossing number. -/\n  twists : List Nat\n  deriving Repr",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+   "ConwayEnumeration.RationalPrimeKnot.instance_113",
+   "ConwayEnumeration.RationalPrimeKnot.toString",
+   "ConwayEnumeration.countsByCrossing",
+   "ConwayEnumeration.enumerateRationalPrimes",
+   "ConwayEnumeration.twoBridgeMismatches"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+  "name": "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 107,
+  "endLine": 108,
+  "statement": "def conwayNotation (k : RationalPrimeKnot) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.twistsToString"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.toString"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.instance_113",
+  "name": "ConwayEnumeration.RationalPrimeKnot.instance_113",
+  "kind": "instance",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 113,
+  "endLine": 114,
+  "statement": "instance : ToString RationalPrimeKnot",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.RationalPrimeKnot.toString"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.toString",
+  "name": "ConwayEnumeration.RationalPrimeKnot.toString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 110,
+  "endLine": 111,
+  "statement": "def toString (k : RationalPrimeKnot) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.instance_113"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.SchubertKey",
+  "name": "ConwayEnumeration.SchubertKey",
+  "kind": "abbrev",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 48,
+  "endLine": 48,
+  "statement": "abbrev SchubertKey",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.diagramsAt",
+   "ConwayEnumeration.enumerateRationalPrimes",
+   "ConwayEnumeration.mergeKnots",
+   "ConwayEnumeration.schubertKey",
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.betterNotation",
+  "name": "ConwayEnumeration.betterNotation",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 164,
+  "endLine": 167,
+  "statement": "def betterNotation (a b : List Nat) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.listNatLE"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.compositionsFrom",
+  "name": "ConwayEnumeration.compositionsFrom",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 119,
+  "endLine": 127,
+  "statement": "partial def compositionsFrom (remaining : Nat) (acc : List Nat) : List (List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.positiveCFSequences"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.countsByCrossing",
+  "name": "ConwayEnumeration.countsByCrossing",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 204,
+  "endLine": 208,
+  "statement": "def countsByCrossing (knots : List RationalPrimeKnot) (lo hi : Nat) :\n    List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.diagramsAt",
+  "name": "ConwayEnumeration.diagramsAt",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 144,
+  "endLine": 151,
+  "statement": "def diagramsAt (n : Nat) : List (SchubertKey × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.positiveCFSequences",
+   "ConwayEnumeration.evalPositiveCF",
+   "ConwayEnumeration.schubertKey"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.enumerateRationalPrimes",
+  "name": "ConwayEnumeration.enumerateRationalPrimes",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 191,
+  "endLine": 201,
+  "statement": "def enumerateRationalPrimes (maxN : Nat) : List RationalPrimeKnot",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.mergeKnots",
+   "ConwayEnumeration.diagramsAt",
+   "ConwayEnumeration.listNatLE"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.evalPositiveCF",
+  "name": "ConwayEnumeration.evalPositiveCF",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 140,
+  "endLine": 141,
+  "statement": "def evalPositiveCF (twists : List Nat) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Option",
+   "Int.ofNat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedAllPrimeCounts",
+  "name": "ConwayEnumeration.expectedAllPrimeCounts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 223,
+  "endLine": 224,
+  "statement": "def expectedAllPrimeCounts : List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedTwoBridgeCounts",
+  "name": "ConwayEnumeration.expectedTwoBridgeCounts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 211,
+  "endLine": 212,
+  "statement": "def expectedTwoBridgeCounts : List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.twoBridgeMismatches"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.listNatLE",
+  "name": "ConwayEnumeration.listNatLE",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 154,
+  "endLine": 161,
+  "statement": "def listNatLE : List Nat → List Nat → Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.betterNotation",
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.mergeKnots",
+  "name": "ConwayEnumeration.mergeKnots",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 185,
+  "endLine": 188,
+  "statement": "def mergeKnots (acc : List (SchubertKey × Nat × List Nat))\n    (n : Nat) (diags : List (SchubertKey × List Nat)) :\n    List (SchubertKey × Nat × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.natEgcd",
+  "name": "ConwayEnumeration.natEgcd",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 51,
+  "endLine": 55,
+  "statement": "partial def natEgcd (a b : Nat) : Nat × Int × Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.natModInv"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.natModInv",
+  "name": "ConwayEnumeration.natModInv",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 58,
+  "endLine": 65,
+  "statement": "def natModInv (a p : Nat) : Option Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Option",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.natEgcd"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.schubertKey"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.positiveCFSequences",
+  "name": "ConwayEnumeration.positiveCFSequences",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 130,
+  "endLine": 137,
+  "statement": "def positiveCFSequences (n : Nat) : List (List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.compositionsFrom"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.schubertKey",
+  "name": "ConwayEnumeration.schubertKey",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 69,
+  "endLine": 89,
+  "statement": "def schubertKey (num : Int) (den : Nat) : Option SchubertKey",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat",
+   "Option",
+   "Nat.gcd",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.natModInv"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.twistsToString",
+  "name": "ConwayEnumeration.twistsToString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 92,
+  "endLine": 93,
+  "statement": "def twistsToString (twists : List Nat) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.twoBridgeMismatches",
+  "name": "ConwayEnumeration.twoBridgeMismatches",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 216,
+  "endLine": 220,
+  "statement": "def twoBridgeMismatches (knots : List RationalPrimeKnot) (maxN : Nat) :\n    List (Nat × Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.expectedTwoBridgeCounts"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.upsertKnot",
+  "name": "ConwayEnumeration.upsertKnot",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 170,
+  "endLine": 182,
+  "statement": "def upsertKnot (acc : List (SchubertKey × Nat × List Nat))\n    (key : SchubertKey) (n : Nat) (seq : List Nat) :\n    List (SchubertKey × Nat × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.betterNotation"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.mergeKnots"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
   "id": "Crossing",
   "name": "RationalTangles.Crossing",
   "kind": "structure",

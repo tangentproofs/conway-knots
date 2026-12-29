@@ -7,7 +7,7 @@ This site **explains** the Lean. It does not re-check it.
 | | `main` @ 76792ca (Lean files last changed in 76792ca, 2026-09-08) |
 |---|---|
 | Built by this site | **no**. By the owner's choice, no Lean was built on our servers for this site. |
-| Built publicly (CI) | **no Lean CI** in the repository. The README says Lean is not installed in its workspace and asks not to run `lake build` until a toolchain is available. |
+| Built publicly (CI) | **no Lean CI** in the repository. The README gives the build command: `lake exe cache get && lake build RationalTangles`. |
 | `#print axioms` | **not run.** No output is recorded in the repository. |
 | `sorry`, `admit`, `axiom` | none found by grep in `src/` |
 | `implemented_by`, `extern`, `unsafe` | none found by grep |
@@ -29,11 +29,11 @@ The six `native_decide` goals are one- and two-crossing code equalities. They lo
 
 ## This site's own data
 
-- **Declarations were read from the source text, not a Lean build.** `learn/tools/scan_decls.py` finds every top-level declaration (1760) with its exact lines and text, and every declaration carries `"extracted": false`. "Mentions" and "proof uses" edges are matched by name, including `x.method` and `(f x).method` calls resolved from binder and return types. They may miss or misattribute a few uses.
+- **Declarations were read from the source text, not a Lean build.** `learn/tools/scan_decls.py` finds every top-level declaration (1791) with its exact lines and text, and every declaration carries `"extracted": false`. "Mentions" and "proof uses" edges are matched by name, including `x.method` and `(f x).method` calls resolved from binder and return types. They may miss or misattribute a few uses.
 - **Identifier links on the source pages** come from the same name matching (`data/xref.json` is marked `"heuristic": true`). Names under core and Mathlib namespaces (`List.`, `Nat.`, `Int.`, `Rat.`, …) link to the Mathlib docs search.
 - **Audit.** The headline statements were audited by a second model (Claude), reading the source only; see [the review](#/review) and `learn/CLAUDE_AUDIT.md`.
 - **Explanations** are drafts by Grok Bot (`review: draft`), not yet checked by a human.
 
 ## To upgrade this page
 
-Build on a capable machine (`lake exe cache get && lake build`), run `#print axioms` for each headline, replace `scan_decls.py` with `ExtractDecls.lean` + `build_xref.py` as on the other tangentproofs sites, and replace the "no" entries above.
+Build on a capable machine (`lake exe cache get && lake build RationalTangles`), run `#print axioms` for each headline, replace `scan_decls.py` with `ExtractDecls.lean` + `build_xref.py` as on the other tangentproofs sites, and replace the "no" entries above.

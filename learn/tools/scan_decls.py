@@ -133,22 +133,27 @@ def main():
     by_last = {}
     for d in decls: by_last.setdefault(d["name"].rsplit(".", 1)[-1], []).append(d)
 
+    def same_lib(e, ctx_ns):
+        """Guesses by name suffix stay in one library: src/ holds several (RationalTangles, ConwayEnumeration)
+        that do not import each other, so a name that is unique across all of them can still be a wrong match."""
+        return not ctx_ns or e["name"].split(".")[0] == ctx_ns.split(".")[0]
+
     def resolve(tok, ctx_ns):
         if tok in by_full: return by_full[tok]
         parts = ctx_ns.split(".") if ctx_ns else []
         for i in range(len(parts), 0, -1):
             c = ".".join(parts[:i] + [tok])
             if c in by_full: return by_full[c]
-        if NS and NS + tok in by_full: return by_full[NS + tok]
+        if NS and NS + tok in by_full and same_lib(by_full[NS + tok], ctx_ns): return by_full[NS + tok]
         # dotted suffix (e.g. `TwistExpr.fraction` written inside namespace RationalTangles)
         if "." in tok:
-            cands = [e for e in decls if e["name"].endswith("." + tok)]
+            cands = [e for e in decls if e["name"].endswith("." + tok) and same_lib(e, ctx_ns)]
             return cands[0] if len(cands) == 1 else None
         return None
 
-    def method(part):
+    def method(part, ctx_ns):
         """`x.part` written on a local variable: the unique namespaced project decl named `part`."""
-        c = [e for e in by_last.get(part, []) if "." in e["name"][len(NS):]]
+        c = [e for e in by_last.get(part, []) if "." in e["name"][len(NS):] and same_lib(e, ctx_ns)]
         return c[0] if len(c) == 1 else None
 
     BINDER = re.compile(r"[({⦃]\s*([^(){}\[\]:⦃⦄]+?)\s*:\s*([A-Z][\w.']*)")
@@ -187,7 +192,7 @@ def main():
         T = (vt or {}).get(parts[0])
         for p in parts[1:]:
             e = by_full.get(T + "." + p) if T else None
-            if not e: e = method(p)
+            if not e: e = method(p, ctx_ns)
             if e: out.append((off, len(p), e)); T = ret_type(e)
             else: T = None
             off += len(p) + 1
@@ -210,7 +215,7 @@ def main():
         if not hits or hits[-1][0] + hits[-1][1] != len(m.group(0).rstrip(".")): return None
         T = ret_type(hits[-1][2])
         e = by_full.get(T + "." + name) if T else None
-        return e or method(name)
+        return e or method(name, ctx_ns)
 
     def ml_name(t):
         ps = t.split(".")
