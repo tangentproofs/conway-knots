@@ -45,11 +45,30 @@ def faces (D : Diagram) : Array Nat × Nat := Id.run do
       count := count + 1
   return (face, count)
 
+/-- Is there at least one crossing, and can we reach every crossing from the first one? -/
+def isConnected (D : Diagram) : Bool := Id.run do
+  let n := D.size
+  if n == 0 then return false
+  let mut seen := (Array.replicate n false).set! 0 true
+  let mut reached := #[0]
+  for i in [0:n] do
+    let some c := reached[i]? | return false
+    for j in [0:4] do
+      let k := D.adj[4 * c + j]! / 4
+      unless seen[k]! do
+        seen := seen.set! k true
+        reached := reached.push k
+  return true
+
+/-- Is this a connected diagram on the sphere? Euler's formula decides this only for a
+    connected diagram: with more parts, a part on a torus can cancel a part on a sphere. -/
+def isSpherical (D : Diagram) : Bool := D.isConnected && D.faces.2 == D.size + 2
+
 /-- Connected, planar, and with no nugatory crossing or connected-sum circle: no edge has
     one face on both sides, and no two edges separate the same two faces. -/
 def isPrime (D : Diagram) : Bool := Id.run do
+  unless D.isSpherical do return false
   let (face, count) := D.faces
-  if count != D.size + 2 then return false
   let mut seen := Array.replicate (count * count) false
   for d in [0:D.adj.size] do
     let e := D.adj[d]!
@@ -337,8 +356,7 @@ def ofPD (pd : Array (Array Nat)) : Option Diagram := Id.run do
     if hits.size != 1 then return none
     adj := adj.push hits[0]!
   let D : Diagram := ⟨adj⟩
-  -- Euler's formula
-  return if D.size > 0 && D.faces.2 == D.size + 2 then some D else none
+  return if D.isSpherical then some D else none
 
 /-- The PD code of a diagram: edges are numbered along the components, and each crossing
     starts at the end where the under strand comes in. -/

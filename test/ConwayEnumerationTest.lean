@@ -99,6 +99,18 @@ def main : IO UInt32 := do
   check "a PD code that is not planar or not connected is refused"
     ((Diagram.ofPD #[#[1, 2, 1, 2]]).isNone && (Diagram.ofPD #[]).isNone &&
       (Diagram.ofPD (trefoil ++ trefoil.map (·.map (· + 6)))).isNone)
+  let kink := #[#[1, 1, 2, 2]]            -- one crossing on the sphere
+  let torus := #[#[3, 4, 3, 4]]           -- one crossing on a torus
+  let torus' := #[#[5, 6, 5, 6]]
+  check "one kink is a diagram" (Diagram.ofPD kink).isSome
+  check "sphere and torus parts together are refused, in each order"
+    (#[kink ++ torus, torus ++ kink, torus ++ torus', kink ++ torus ++ torus',
+       trefoil.map (·.map (· + 6)) ++ torus].all fun pd => (Diagram.ofPD pd).isNone)
+  check "a diagram with separate parts is not prime"
+    (let sphereAndTorus : Diagram := ⟨#[1, 0, 3, 2, 6, 7, 4, 5]⟩
+     sphereAndTorus.faces.2 == sphereAndTorus.size + 2 && !sphereAndTorus.isConnected &&
+       !sphereAndTorus.isPrime && !(⟨#[]⟩ : Diagram).isConnected)
+  check "the samples are connected diagrams on the sphere" (samples.all (·.isSpherical))
   check "PD codes survive a round trip" (samples.all fun D => (get D.toPD).code == D.code)
   check "the code does not see the mirror image" (samples.all fun D => D.mirror.code == D.code)
   check "alternating diagrams are recognized"
@@ -183,7 +195,8 @@ def main : IO UInt32 := do
   check "match: a knot above the bound fails" (problems (!isLink ·) #[knot, knot4] == 1)
   check "match: a repeated entry fails" (problems isLink #[hopf, hopf] == 1)
   check "match: a missing entry fails" (problems isLink #[] == 1)
-  check "match: bad codes fail" (problems isLink #[hopf, "bad [[1,2,3]]", "v [[1,2,1,2]]", "x"] == 3)
+  check "match: bad codes fail" (problems isLink #[hopf, "bad [[1,2,3]]", "v [[1,2,1,2]]", "x",
+    "w [[1,1,2,2],[3,4,3,4]]"] == 4)
 
   let n ← failures.get
   IO.println (if n == 0 then "All tests passed." else s!"{n} tests failed.")

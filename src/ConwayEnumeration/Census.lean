@@ -95,9 +95,10 @@ def moveClass (D : Diagram) : Option (Array (Array Nat)) := Id.run do
   while i < todo.size do
     let some passes := todo[i]!.passMoves | return none
     for E in todo[i]!.flypes ++ passes do
+      -- `code` needs a connected diagram, so this test comes first
+      unless E.isPrime do return none
       let k := E.code
       unless seen.contains k do
-        unless E.isPrime do return none
         seen := seen.insert k
         codes := codes.push k
         todo := todo.push E
