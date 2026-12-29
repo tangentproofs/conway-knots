@@ -33,7 +33,11 @@ Conway continued-fraction notation up to a chosen crossing bound:
 lake build enumerate_knots
 lake exe enumerate_knots -- 7
 lake exe enumerate_knots -- 8 --check
+lake test
 ```
+
+`--check` exits 1 if a count differs from the classical 2-bridge table.
+`lake test` checks the enumerator against that table through 11 crossings.
 
 Through 7 crossings this matches the full prime-knot census (all such knots
 are rational). From 8 crossings it matches the 2-bridge counts only; basic

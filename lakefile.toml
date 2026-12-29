@@ -3,6 +3,8 @@ version = "0.1.0"
 # Enumerator is the default so `lake build` stays fast (no Mathlib compile).
 # Theorem-track: `lake exe cache get && lake build RationalTangles`.
 defaultTargets = ["enumerate_knots"]
+# `lake test` builds the `#guard` checks; no Mathlib compile.
+testDriver = "ConwayEnumerationTest"
 
 [[require]]
 name = "mathlib"
@@ -17,6 +19,10 @@ srcDir = "src"
 name = "ConwayEnumeration"
 srcDir = "src"
 roots = ["ConwayEnumeration"]
+
+[[lean_lib]]
+name = "ConwayEnumerationTest"
+srcDir = "test"
 
 [[lean_exe]]
 name = "enumerate_knots"

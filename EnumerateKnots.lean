@@ -17,7 +17,8 @@ lake exe enumerate_knots -- 8 --check
 
 Prints distinct rational (2-bridge) prime-knot Conway notations with crossing
 number ≤ the given bound. With `--check`, also compares counts against the
-classical 2-bridge sequence and notes where the full prime-knot census diverges.
+classical 2-bridge sequence and notes where the full prime-knot census diverges;
+the exit code is 1 if any count differs from the 2-bridge table.
 -/
 
 open ConwayEnumeration
@@ -63,7 +64,6 @@ def printSummary (knots : List RationalPrimeKnot) (maxN : Nat) (check : Bool) : 
     IO.println "  • Through 7 crossings: all prime knots are rational — counts should match."
     IO.println "  • From 8 crossings: basic polyhedra / non-rational algebraic knots omitted."
     IO.println "  • Flype reduction for non-rational diagrams: not implemented."
-    IO.println "  • Meta-API / Muse checkin loop: not touched."
 
 def usage : String :=
   "Usage: enumerate_knots <maxCrossing> [--check]\n\
@@ -86,7 +86,11 @@ def main (args : List String) : IO UInt32 := do
           if maxN = 0 then
             IO.eprintln "maxCrossing must be at least 1"
             return 2
-          let check := rest.contains "--check" || rest.contains "-c"
+          if let some bad := rest.find? (fun a => a != "--check" && a != "-c") then
+            IO.eprintln s!"Unknown argument: {bad}"
+            IO.eprintln usage
+            return 2
+          let check := !rest.isEmpty
           if maxN > 14 then
             IO.println s!"Note: maxCrossing={maxN} may be slow (exponential CF compositions)."
           IO.println s!"Conway rational-knot enumerator (2-bridge fragment)"
@@ -97,4 +101,10 @@ def main (args : List String) : IO UInt32 := do
             if k.crossingNumber ≥ 3 then
               printKnot k
           printSummary knots maxN check
+          if check then
+            let bad := twoBridgeMismatches knots maxN
+            unless bad.isEmpty do
+              for (cr, expected, actual) in bad do
+                IO.eprintln s!"Check failed at {cr} crossings: expected {expected}, got {actual}"
+              return 1
           return 0

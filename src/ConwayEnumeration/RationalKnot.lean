@@ -211,6 +211,14 @@ def countsByCrossing (knots : List RationalPrimeKnot) (lo hi : Nat) :
 def expectedTwoBridgeCounts : List (Nat × Nat) :=
   [(3, 1), (4, 1), (5, 2), (6, 3), (7, 7), (8, 12), (9, 24), (10, 45), (11, 91)]
 
+/-- Rows `(crossings, expected, actual)`, up to `maxN` crossings, where the
+    enumerated count differs from the classical 2-bridge table. -/
+def twoBridgeMismatches (knots : List RationalPrimeKnot) (maxN : Nat) :
+    List (Nat × Nat × Nat) :=
+  expectedTwoBridgeCounts.filterMap fun (cr, expected) =>
+    let actual := (knots.filter (·.crossingNumber == cr)).length
+    if cr ≤ maxN && actual != expected then some (cr, expected, actual) else none
+
 /-- Classical total prime-knot counts (mirrors identified), OEIS A002863. -/
 def expectedAllPrimeCounts : List (Nat × Nat) :=
   [(3, 1), (4, 1), (5, 2), (6, 3), (7, 7), (8, 21), (9, 49), (10, 165), (11, 552)]
