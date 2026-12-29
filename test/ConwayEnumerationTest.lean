@@ -27,6 +27,26 @@ open ConwayEnumeration
 #guard schubertKey 4 1 == none
 #guard schubertKey 1 1 == none
 
+/-! Notation: a twist of 10 or more is delimited, in every position. -/
+#guard twistsToString [2, 1, 1, 2] == "2112"
+#guard twistsToString [9] == "9"
+#guard twistsToString [10] == "(10)"
+#guard twistsToString [11] == "(11)"
+#guard twistsToString [1, 1] == "11"
+#guard twistsToString [2, 11, 3] == "2(11)3"
+#guard twistsToString [2, 1, 13] == "21(13)"
+#guard twistsToString [12, 10] == "(12)(10)"
+#guard twistsToString [100, 2] == "(100)2"
+
+/-! No two sequences with a sum of at most 12 share a notation. -/
+#guard
+  let all := ((List.range 13).flatMap positiveCFSequences).map twistsToString
+  all.length == 2048 && all.eraseDups.length == all.length
+
+/-! The knot records print the same notation. -/
+#guard ((enumerateRationalPrimes 11).filter (·.key == (11, 1))).map toString ==
+  ["cr=11  Conway (11)  Schubert 11/1"]
+
 /-! Small knots: 3_1, 4_1, 5_1, 5_2. -/
 #guard (enumerateRationalPrimes 5).map (·.key) == [(3, 1), (5, 2), (7, 2), (5, 1)]
 #guard (enumerateRationalPrimes 2).isEmpty

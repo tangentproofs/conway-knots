@@ -38,6 +38,9 @@ lake exe enumerate_knots -- 8 --check
 lake test
 ```
 
+A twist of 10 or more is printed in parentheses: `2(11)3` is the sequence
+2, 11, 3.
+
 `--check` exits 1 if a count differs from the classical 2-bridge table.
 `lake test` checks the enumerator against that table through 11 crossings.
 

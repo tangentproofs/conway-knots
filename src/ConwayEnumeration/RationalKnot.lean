@@ -88,9 +88,11 @@ def schubertKey (num : Int) (den : Nat) : Option SchubertKey :=
         | none => none
         | some qmin => some (p, qmin)
 
-/-- Conway-style string of a twist sequence, e.g. `[3, 2] ↦ "32"`. -/
+/-- Conway-style string of a twist sequence, e.g. `[3, 2] ↦ "32"`. A twist of 10 or
+    more is put in parentheses, e.g. `[2, 11, 3] ↦ "2(11)3"`, so that different
+    sequences always give different strings. -/
 def twistsToString (twists : List Nat) : String :=
-  String.join (twists.map ToString.toString)
+  String.join (twists.map fun t => if t < 10 then s!"{t}" else s!"({t})")
 
 /-- One enumerated rational prime knot. -/
 structure RationalPrimeKnot where
