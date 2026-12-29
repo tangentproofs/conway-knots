@@ -26,29 +26,50 @@ Developed with [AutoformBot](https://github.com/facebookresearch/autoform-bot).
 - Classification is proved via the integral coloring of Kauffman–Lambropoulou
   §5 (Theorem 4), not via Tait flyping.
 
-## Knot enumeration (Conway census fragment)
+## Knot enumeration (Conway's census)
 
-Executable `enumerate_knots` lists **rational** (2-bridge) prime knots by
-Conway continued-fraction notation up to a chosen crossing bound:
+`enumerate_knots` lists prime knots and links by Conway's method: algebraic tangles,
+substituted into basic polyhedra. It covers the range of his 1970 tables.
 
 ```sh
 lake build enumerate_knots
-lake exe enumerate_knots -- 7
-lake exe enumerate_knots -- 8 --check
+lake exe enumerate_knots 11 --check           # knots, about 1 minute
+lake exe enumerate_knots 10 --links --check   # links with 2 or more components
+lake exe enumerate_knots 7 --rational         # only rational (2-bridge) knots
 lake test
 ```
 
-A twist of 10 or more is printed in parentheses: `2(11)3` is the sequence
-2, 11, 3.
+| crossings | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| knots, alternating | 1 | 1 | 2 | 3 | 7 | 18 | 41 | 123 | 367 |
+| knots, non-alternating | 0 | 0 | 0 | 0 | 0 | 3 | 8 | 42 | 185 |
+| links, alternating | 0 | 1 | 1 | 5 | 7 | 21 | 55 | 174 | |
+| links, non-alternating | 0 | 0 | 0 | 1 | 2 | 8 | 28 | 113 | |
 
-`--check` exits 1 if a count differs from the classical 2-bridge table.
-`lake test` checks the enumerator against that table through 11 crossings.
+There is also one link with 2 crossings, the Hopf link. Links are counted without
+orientation, and all entries are up to mirror image.
 
-Through 7 crossings this matches the full prime-knot census (all such knots
-are rational). From 8 crossings it matches the 2-bridge counts only; basic
-polyhedra and non-rational algebraic knots are not yet enumerated. See
-`src/ConwayEnumeration/RationalKnot.lean` for method and gaps.
+**What this shows.** The program is not a formal proof. The alternating lists use the Tait
+flyping theorem, which is not formalized here. Entries of the non-alternating lists are
+different because their invariants differ. If two diagrams have the same invariants, the
+program takes them as one link, so these counts are lower bounds; they are equal to the
+known counts. See `src/ConwayEnumeration/Census.lean`.
 
-The enumerator does not import Mathlib or `RationalTangles`. Default
-`lake build` builds `enumerate_knots` only. Theorem-track:
-`lake exe cache get && lake build RationalTangles`.
+**Outside check.** `--match FILE` compares the list with named PD codes. In December 2026,
+all 801 knots of KnotInfo with at most 11 crossings and all 417 links of LinkInfo with at
+most 10 crossings matched one-to-one. The data is not in this repository because of its
+license (GPL); it is in the Python package `database_knotinfo`. Each line of FILE is a name,
+a space and a PD code.
+
+**Limits.**
+
+- The comparison is with the modern, corrected tables, not with the printed pages of 1970.
+  Conway's table lists the Perko pair as two knots; here it is one.
+- The order of polyhedron vertices, and of `10*`, `10**`, `10***`, is our own. So a notation
+  such as `6*1.1.2.2.1.-2` is not always spelled as in Conway's table. A minus sign marks a
+  piece that is reversed from the alternating diagram.
+- For links with 11 crossings, which Conway did not list, the match with LinkInfo is not
+  one-to-one. `--check` stops at 10 for links.
+
+The enumerator does not import Mathlib or `RationalTangles`. `lake build` builds both; run
+`lake exe cache get` first.

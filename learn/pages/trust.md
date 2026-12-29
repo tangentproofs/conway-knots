@@ -29,7 +29,7 @@ The six `native_decide` goals are one- and two-crossing code equalities. They lo
 
 ## This site's own data
 
-- **Declarations were read from the source text, not a Lean build.** `learn/tools/scan_decls.py` finds every top-level declaration (1791) with its exact lines and text, and every declaration carries `"extracted": false`. "Mentions" and "proof uses" edges are matched by name, including `x.method` and `(f x).method` calls resolved from binder and return types. They may miss or misattribute a few uses.
+- **Declarations were read from the source text, not a Lean build.** `learn/tools/scan_decls.py` finds every top-level declaration (1876) with its exact lines and text, and every declaration carries `"extracted": false`. "Mentions" and "proof uses" edges are matched by name, including `x.method` and `(f x).method` calls resolved from binder and return types. They may miss or misattribute a few uses.
 - **Identifier links on the source pages** come from the same name matching (`data/xref.json` is marked `"heuristic": true`). Names under core and Mathlib namespaces (`List.`, `Nat.`, `Int.`, `Rat.`, …) link to the Mathlib docs search.
 - **Audit.** The headline statements were audited by a second model (Claude), reading the source only; see [the review](#/review) and `learn/CLAUDE_AUDIT.md`.
 - **Explanations** are drafts by Grok Bot (`review: draft`), not yet checked by a human.

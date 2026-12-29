@@ -25,20 +25,17 @@ knots appear (first at 8 crossings).
    `q ~ ±q⁻¹ (mod p)` to a single key `(p, q*)`.
 5. Crossing number := minimum sequence-sum over expansions of that knot.
 
-## Known gaps (honest)
+## Scope
 
-* **Not** a full Conway census through 11: basic polyhedra (`6*`, `8*`, …)
-  and non-rational algebraic tangles are **not** enumerated here.
-* Flype / polyhedral symmetry reduction for non-rational diagrams: **out of
-  scope** on this path (matches the repo's rational-tangle theorem track).
-* Notation strings are one minimal-crossing positive CF for each Schubert
-  class; they need not match Conway's printed spelling order (e.g. `23`
-  vs `32` for `5₂`).
+* This file has only the rational knots. `ConwayEnumeration.Census` has the full census, with
+  algebraic tangles and basic polyhedra.
+* Notation strings are one minimal-crossing positive CF for each Schubert class; they need
+  not match Conway's printed spelling order (e.g. `23` vs `32` for `5₂`).
 
 Expected 2-bridge prime counts by crossing number `3..11`:
 `1, 1, 2, 3, 7, 12, 24, 45, 91`.
-Total prime knots `3..7` coincide; at `8+` this enumerator undercounts
-the full prime-knot census (`21, 49, …`).
+All prime knots with at most 7 crossings are rational. From 8 crossings on there are more
+prime knots (`21, 49, …`).
 -/
 
 namespace ConwayEnumeration

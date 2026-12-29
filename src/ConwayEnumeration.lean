@@ -6,14 +6,20 @@ Authors: Michal Wallace
 
 import ConwayEnumeration.Fraction
 import ConwayEnumeration.RationalKnot
+import ConwayEnumeration.Diagram
+import ConwayEnumeration.Tangle
+import ConwayEnumeration.Polyhedron
+import ConwayEnumeration.Invariant
+import ConwayEnumeration.Census
 
 /-!
-# Conway knot enumeration (computable fragment)
+# Conway's enumeration of knots and links
 
-Executable census of **rational** (2-bridge) prime knots by Conway continued-
-fraction notation, parameterized by a maximum crossing number.
+An executable census of prime knots and links by the method of Conway (1970): algebraic
+tangles, substituted into basic polyhedra. It covers the range of his tables: knots with at
+most 11 crossings and links with at most 10.
 
-See `ConwayEnumeration.RationalKnot` for method, verified counts, and gaps
-relative to Conway's full 1970 tables (algebraic non-rational + basic
-polyhedra through 11 crossings are not claimed here).
+See `ConwayEnumeration.Census` for the method, and for what is proved and what is not.
+`ConwayEnumeration.RationalKnot` is a separate, faster list of the rational (2-bridge)
+knots by continued fractions.
 -/
