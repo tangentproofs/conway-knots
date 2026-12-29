@@ -6471,6 +6471,3261 @@
   "extracted": false
  },
  {
+  "id": "ConwayEnumeration.Assembly",
+  "name": "ConwayEnumeration.Assembly",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 163,
+  "endLine": 168,
+  "statement": "structure Assembly where\n  shadow : Diagram\n  piece : Array Nat\n  pieces : Nat\n  name : Array Token\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Token"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.algebraic",
+   "ConwayEnumeration.Assembly.notation",
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Assembly.algebraic",
+  "name": "ConwayEnumeration.Assembly.algebraic",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 171,
+  "endLine": 182,
+  "statement": "def Assembly.algebraic (rows : Array (Array Tangle)) (n : Nat) : Array Assembly",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Tangle.close",
+   "ConwayEnumeration.Token",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Assembly.notation",
+  "name": "ConwayEnumeration.Assembly.notation",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 206,
+  "endLine": 210,
+  "statement": "def Assembly.notation (a : Assembly) (negative : Nat → Bool) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool",
+   "List.replicate"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Assembly"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Assembly.substitute",
+  "name": "ConwayEnumeration.Assembly.substitute",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 185,
+  "endLine": 203,
+  "statement": "def Assembly.substitute (label : String) (P : Diagram) (ts : Array Tangle) : Assembly",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Tangle.free",
+   "ConwayEnumeration.Tangle.shiftName"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Block",
+  "name": "ConwayEnumeration.Block",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 119,
+  "endLine": 127,
+  "statement": "structure Block where\n  crossings : Nat\n  components : Nat\n  /-- The brackets for all choices. A connected sum multiplies the brackets, for any choice\n      of components. -/\n  brackets : Array (Array Int)\n  /-- A diagram for each choice. They are made only when a bracket matches. -/\n  diagrams : Thunk (Array Diagram)\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census",
+  "name": "ConwayEnumeration.Census",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 130,
+  "endLine": 139,
+  "statement": "structure Census where\n  links : Array Link := #[]\n  /-- The link (its place in `links`) of each diagram code that was met. -/\n  codes : Std.HashMap (Array Nat) Nat := {}\n  /-- The unknot, the prime links and the composite links. -/\n  blocks : Array Block := #[]\n  /-- Places in `links`, by bracket. -/\n  byBracket : Std.HashMap (Array Int) (Array Nat) := {}\n  /-- The unknot, the composite links and the split links, by bracket. -/\n  others : Std.HashMap (Array Int) (Array (Thunk (Array Profile))) := {}",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Link",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Profile"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.Census.count",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.Census.matchLines",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.addComposites",
+  "name": "ConwayEnumeration.Census.addComposites",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 180,
+  "endLine": 196,
+  "statement": "private partial def addComposites (S : Census) (groups : Array Group) (c : Nat) : Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Census.allSums",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Census.products"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.addLink",
+  "name": "ConwayEnumeration.Census.addLink",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 151,
+  "endLine": 157,
+  "statement": "private def addLink (S : Census) (L : Link) (codes : Array (Array Nat)) : Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Link",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.bracketKey",
+   "ConwayEnumeration.bracket"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.addOther",
+  "name": "ConwayEnumeration.Census.addOther",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 144,
+  "endLine": 149,
+  "statement": "private def addOther (S : Census) (groups : Array Group) (B : Block) : Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.bracketKey"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addSplits"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.addSplits",
+  "name": "ConwayEnumeration.Census.addSplits",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 199,
+  "endLine": 217,
+  "statement": "private partial def addSplits (S : Census) (groups : Array Group) (maxComponents c : Nat) :\n    Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Census.products",
+   "ConwayEnumeration.polyMul"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.allSums",
+  "name": "ConwayEnumeration.Census.allSums",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 172,
+  "endLine": 177,
+  "statement": "private partial def allSums (Ds : List Diagram) : Array Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addComposites"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.count",
+  "name": "ConwayEnumeration.Census.count",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 293,
+  "endLine": 295,
+  "statement": "def Census.count (S : Census) (c : Nat) (keep : Link → Bool := fun _ => true) : Nat × Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Link"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.find?",
+  "name": "ConwayEnumeration.Census.find?",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 160,
+  "endLine": 161,
+  "statement": "def find? (S : Census) (P : Profile) : Option Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.bracketKey",
+   "ConwayEnumeration.bracket"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.identify",
+  "name": "ConwayEnumeration.Census.identify",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 298,
+  "endLine": 301,
+  "statement": "def Census.identify (S : Census) (D : Diagram) : Option Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.code",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.invariantGroups"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.matchLines"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.matchLines",
+  "name": "ConwayEnumeration.Census.matchLines",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 314,
+  "endLine": 333,
+  "statement": "def Census.matchLines (S : Census) (keep : Link → Bool) (lines : Array String) :\n    Array (String × Nat) × Array String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Link",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.parseNamedPD",
+   "ConwayEnumeration.Census.identify"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.products",
+  "name": "ConwayEnumeration.Census.products",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 164,
+  "endLine": 169,
+  "statement": "private def products (ps qs : Array (Array Int)) : Array (Array Int)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.mirrorBracket",
+   "ConwayEnumeration.normalizeSign",
+   "ConwayEnumeration.polyMul"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addSplits"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Census.step",
+  "name": "ConwayEnumeration.Census.step",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 220,
+  "endLine": 271,
+  "statement": "private def step (groups : Array Group) (rows : Array (Array Tangle))\n    (polyhedra : Array (Array Diagram)) (knotsOnly : Bool) (maxComponents n : Nat) (S : Census) :\n    Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Assembly.notation",
+   "ConwayEnumeration.assemblies",
+   "ConwayEnumeration.Diagram.alternate",
+   "ConwayEnumeration.flypeClass",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.moveClass",
+   "ConwayEnumeration.Profile.of",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.bracketKey",
+   "ConwayEnumeration.Census.addSplits"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram",
+  "name": "ConwayEnumeration.Diagram",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 21,
+  "endLine": 23,
+  "statement": "structure Diagram where\n  adj : Array Nat\n  deriving Repr, Inhabited, BEq",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.allSums",
+   "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.Diagram.alternate",
+   "ConwayEnumeration.Diagram.code",
+   "ConwayEnumeration.Diagram.codeFrom",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.connect",
+   "ConwayEnumeration.Diagram.connectedSums",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.flypes",
+   "ConwayEnumeration.Diagram.hasBigon",
+   "ConwayEnumeration.Diagram.isAlternating",
+   "ConwayEnumeration.Diagram.isConnected",
+   "ConwayEnumeration.Diagram.isPrime",
+   "ConwayEnumeration.Diagram.isSpherical",
+   "ConwayEnumeration.Diagram.mirror",
+   "ConwayEnumeration.Diagram.ofPD",
+   "ConwayEnumeration.Diagram.passMoves",
+   "ConwayEnumeration.Diagram.pinch",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.splitUnion",
+   "ConwayEnumeration.Diagram.switch",
+   "ConwayEnumeration.Diagram.toPD",
+   "ConwayEnumeration.Diagram.unknot",
+   "ConwayEnumeration.Presentation.ofDiagram",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.Profile.of",
+   "ConwayEnumeration.Profile.ofBracket",
+   "ConwayEnumeration.Tangle.close",
+   "ConwayEnumeration.assemblies",
+   "ConwayEnumeration.basicPolyhedra",
+   "ConwayEnumeration.bracket",
+   "ConwayEnumeration.flypeClass",
+   "ConwayEnumeration.hopfShadow",
+   "ConwayEnumeration.moveClass",
+   "ConwayEnumeration.nextShadows",
+   "ConwayEnumeration.parseNamedPD",
+   "ConwayEnumeration.primeShadows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.alternate",
+  "name": "ConwayEnumeration.Diagram.alternate",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 121,
+  "endLine": 137,
+  "statement": "def alternate (D : Diagram) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.switch"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.code",
+  "name": "ConwayEnumeration.Diagram.code",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 173,
+  "endLine": 178,
+  "statement": "def code (D : Diagram) (signs : Bool := true) : Array Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.codeFrom"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.flypeClass",
+   "ConwayEnumeration.moveClass"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.codeFrom",
+  "name": "ConwayEnumeration.Diagram.codeFrom",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 142,
+  "endLine": 168,
+  "statement": "def codeFrom (D : Diagram) (signs : Bool) (start step : Nat) (best : Array Nat) :\n    Option (Array Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat",
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.code"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.components",
+  "name": "ConwayEnumeration.Diagram.components",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 94,
+  "endLine": 108,
+  "statement": "def components (D : Diagram) : Array (Array Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.connectedSums",
+   "ConwayEnumeration.Diagram.passMoves",
+   "ConwayEnumeration.Diagram.toPD",
+   "ConwayEnumeration.Presentation.ofDiagram",
+   "ConwayEnumeration.Profile.agree",
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.connect",
+  "name": "ConwayEnumeration.Diagram.connect",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 317,
+  "endLine": 322,
+  "statement": "def connect (D E : Diagram) (d e : Nat) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.connectedSums"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.connectedSums",
+  "name": "ConwayEnumeration.Diagram.connectedSums",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 326,
+  "endLine": 334,
+  "statement": "def connectedSums (D E : Diagram) : Array Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.mirror",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.connect"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.faces",
+  "name": "ConwayEnumeration.Diagram.faces",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 34,
+  "endLine": 46,
+  "statement": "def faces (D : Diagram) : Array Nat × Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.flypes",
+   "ConwayEnumeration.Diagram.isPrime",
+   "ConwayEnumeration.Diagram.isSpherical",
+   "ConwayEnumeration.Diagram.passMoves"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.flypes",
+  "name": "ConwayEnumeration.Diagram.flypes",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 183,
+  "endLine": 230,
+  "statement": "def flypes (D : Diagram) : Array Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.hasBigon",
+  "name": "ConwayEnumeration.Diagram.hasBigon",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 85,
+  "endLine": 87,
+  "statement": "def hasBigon (D : Diagram) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.isAlternating",
+  "name": "ConwayEnumeration.Diagram.isAlternating",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 90,
+  "endLine": 91,
+  "statement": "def isAlternating (D : Diagram) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.isConnected",
+  "name": "ConwayEnumeration.Diagram.isConnected",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 49,
+  "endLine": 61,
+  "statement": "def isConnected (D : Diagram) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.isSpherical"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.isPrime",
+  "name": "ConwayEnumeration.Diagram.isPrime",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 69,
+  "endLine": 82,
+  "statement": "def isPrime (D : Diagram) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.isSpherical",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.isSpherical",
+  "name": "ConwayEnumeration.Diagram.isSpherical",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 65,
+  "endLine": 65,
+  "statement": "def isSpherical (D : Diagram) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.isConnected",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.isPrime"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.mirror",
+  "name": "ConwayEnumeration.Diagram.mirror",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 117,
+  "endLine": 117,
+  "statement": "def mirror (D : Diagram) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.switch"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.connectedSums",
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.ofPD",
+  "name": "ConwayEnumeration.Diagram.ofPD",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 350,
+  "endLine": 359,
+  "statement": "def ofPD (pd : Array (Array Nat)) : Option Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.parseNamedPD"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.passMoves",
+  "name": "ConwayEnumeration.Diagram.passMoves",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 237,
+  "endLine": 310,
+  "statement": "def passMoves (D : Diagram) : Option (Array Diagram)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.pinch",
+  "name": "ConwayEnumeration.Diagram.pinch",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 25,
+  "endLine": 30,
+  "statement": "def Diagram.pinch (D : Diagram) (x y : Nat) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.rot",
+  "name": "ConwayEnumeration.Diagram.rot",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 28,
+  "endLine": 28,
+  "statement": "@[inline] def rot (d k : Nat) : Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.codeFrom",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.flypes",
+   "ConwayEnumeration.Diagram.hasBigon",
+   "ConwayEnumeration.Diagram.passMoves",
+   "ConwayEnumeration.Diagram.switch",
+   "ConwayEnumeration.Diagram.toPD",
+   "ConwayEnumeration.Presentation.ofDiagram"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.size",
+  "name": "ConwayEnumeration.Diagram.size",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 31,
+  "endLine": 31,
+  "statement": "def size (D : Diagram) : Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.algebraic",
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.Census.matchLines",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.Diagram.alternate",
+   "ConwayEnumeration.Diagram.code",
+   "ConwayEnumeration.Diagram.codeFrom",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.connect",
+   "ConwayEnumeration.Diagram.faces",
+   "ConwayEnumeration.Diagram.flypes",
+   "ConwayEnumeration.Diagram.hasBigon",
+   "ConwayEnumeration.Diagram.isAlternating",
+   "ConwayEnumeration.Diagram.isConnected",
+   "ConwayEnumeration.Diagram.isPrime",
+   "ConwayEnumeration.Diagram.isSpherical",
+   "ConwayEnumeration.Diagram.ofPD",
+   "ConwayEnumeration.Diagram.passMoves",
+   "ConwayEnumeration.Diagram.pinch",
+   "ConwayEnumeration.Diagram.splitUnion",
+   "ConwayEnumeration.Diagram.switch",
+   "ConwayEnumeration.Diagram.toPD",
+   "ConwayEnumeration.Group.generate",
+   "ConwayEnumeration.Presentation.ofDiagram",
+   "ConwayEnumeration.Profile.agree",
+   "ConwayEnumeration.Profile.ofBracket",
+   "ConwayEnumeration.Tangle.reflect",
+   "ConwayEnumeration.Tangle.shift",
+   "ConwayEnumeration.assemblies",
+   "ConwayEnumeration.bracket",
+   "ConwayEnumeration.colourings",
+   "ConwayEnumeration.flypeClass",
+   "ConwayEnumeration.lexLT",
+   "ConwayEnumeration.moveClass",
+   "ConwayEnumeration.polyMul"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.splitUnion",
+  "name": "ConwayEnumeration.Diagram.splitUnion",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 338,
+  "endLine": 346,
+  "statement": "def splitUnion (D E : Diagram) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.switch",
+  "name": "ConwayEnumeration.Diagram.switch",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 111,
+  "endLine": 114,
+  "statement": "def switch (D : Diagram) (flip : Nat → Bool) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.rot",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Diagram.alternate",
+   "ConwayEnumeration.Diagram.mirror"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.toPD",
+  "name": "ConwayEnumeration.Diagram.toPD",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 363,
+  "endLine": 374,
+  "statement": "def toPD (D : Diagram) : Array (Array Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Diagram.unknot",
+  "name": "ConwayEnumeration.Diagram.unknot",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Diagram.lean",
+  "module": "Diagram",
+  "line": 313,
+  "endLine": 313,
+  "statement": "def unknot : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac",
+  "name": "ConwayEnumeration.Frac",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 18,
+  "endLine": 21,
+  "statement": "structure Frac where\n  num : Int\n  den : Nat\n  deriving DecidableEq, Repr, Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.add",
+   "ConwayEnumeration.Frac.instance_72",
+   "ConwayEnumeration.Frac.inv?",
+   "ConwayEnumeration.Frac.numAbs",
+   "ConwayEnumeration.Frac.ofContinuedFraction",
+   "ConwayEnumeration.Frac.ofIntNat",
+   "ConwayEnumeration.Frac.ofInts",
+   "ConwayEnumeration.Frac.toString",
+   "ConwayEnumeration.evalPositiveCF"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.add",
+  "name": "ConwayEnumeration.Frac.add",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 50,
+  "endLine": 51,
+  "statement": "def add (a b : Frac) : Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofIntNat"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.instance_72",
+  "name": "ConwayEnumeration.Frac.instance_72",
+  "kind": "instance",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 72,
+  "endLine": 73,
+  "statement": "instance : ToString Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.toString"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.inv?",
+  "name": "ConwayEnumeration.Frac.inv?",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 45,
+  "endLine": 47,
+  "statement": "def inv? (f : Frac) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofInts"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.numAbs",
+  "name": "ConwayEnumeration.Frac.numAbs",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 54,
+  "endLine": 54,
+  "statement": "def numAbs (f : Frac) : Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofContinuedFraction",
+  "name": "ConwayEnumeration.Frac.ofContinuedFraction",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 57,
+  "endLine": 66,
+  "statement": "def ofContinuedFraction : List Int → Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Int",
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofIntNat",
+   "ConwayEnumeration.Frac.inv?",
+   "ConwayEnumeration.Frac.add"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.evalPositiveCF"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofIntNat",
+  "name": "ConwayEnumeration.Frac.ofIntNat",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 38,
+  "endLine": 42,
+  "statement": "def ofIntNat (n : Int) (d : Nat) : Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat",
+   "Nat.gcd"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.add",
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.ofInts",
+  "name": "ConwayEnumeration.Frac.ofInts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 26,
+  "endLine": 35,
+  "statement": "def ofInts (n d : Int) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Option",
+   "Int.gcd"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.inv?"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Frac.toString",
+  "name": "ConwayEnumeration.Frac.toString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Fraction.lean",
+  "module": "Fraction",
+  "line": 69,
+  "endLine": 70,
+  "statement": "def toString (f : Frac) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Frac.instance_72"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Group",
+  "name": "ConwayEnumeration.Group",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 73,
+  "endLine": 82,
+  "statement": "structure Group where\n  order : Nat\n  mul : Array Nat\n  inv : Array Nat\n  /-- For commuting `a, b`: a number for the pair up to conjugation and up to\n      `(a, b) ↦ (a⁻¹, b⁻¹)`. -/\n  pairClass : Array Nat\n  /-- One element of each class (closed under inverses), and all its elements. -/\n  classes : Array (Nat × Array Nat)\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addComposites",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.Group.generate",
+   "ConwayEnumeration.Group.psl2",
+   "ConwayEnumeration.Group.symmetric",
+   "ConwayEnumeration.Profile.of",
+   "ConwayEnumeration.Profile.ofBracket",
+   "ConwayEnumeration.colourings",
+   "ConwayEnumeration.invariantGroups"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Group.generate",
+  "name": "ConwayEnumeration.Group.generate",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 87,
+  "endLine": 128,
+  "statement": "def generate (gens : Array (Array Nat)) : Group",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Group.psl2",
+   "ConwayEnumeration.Group.symmetric"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Group.psl2",
+  "name": "ConwayEnumeration.Group.psl2",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 131,
+  "endLine": 136,
+  "statement": "def psl2 (p : Nat) : Group",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Group.generate"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.invariantGroups"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Group.symmetric",
+  "name": "ConwayEnumeration.Group.symmetric",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 139,
+  "endLine": 141,
+  "statement": "def symmetric (k : Nat) : Group",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Group.generate"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.invariantGroups"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Link",
+  "name": "ConwayEnumeration.Link",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 109,
+  "endLine": 115,
+  "statement": "structure Link where\n  crossings : Nat\n  alternating : Bool\n  /-- Conway notation. The order of polyhedron vertices is our own. -/\n  notation' : String\n  profile : Profile\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Profile"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.count",
+   "ConwayEnumeration.Census.matchLines"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Presentation",
+  "name": "ConwayEnumeration.Presentation",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 156,
+  "endLine": 165,
+  "statement": "structure Presentation where\n  arcs : Nat\n  relations : Array Wirtinger\n  /-- For each component: its first arc, and the relations it passes under, in order. -/\n  longitudes : Array (Nat × Array Nat)\n  /-- For each component, its self-writhe. -/\n  writhe : Array Int\n  /-- Arcs to choose freely. The steps give all other arcs or check a relation. -/\n  seeds : Array Nat\n  steps : Array (Nat × Nat)   -- (relation, 0: compute `out`, 1: compute `into`, 2: check)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Wirtinger"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Presentation.ofDiagram",
+   "ConwayEnumeration.colourings"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Presentation.ofDiagram",
+  "name": "ConwayEnumeration.Presentation.ofDiagram",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 168,
+  "endLine": 227,
+  "statement": "def Presentation.ofDiagram (D : Diagram) : Presentation",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int",
+   "Option",
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Presentation",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.rot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Profile",
+  "name": "ConwayEnumeration.Profile",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 302,
+  "endLine": 310,
+  "statement": "structure Profile where\n  diagram : Diagram\n  components : Nat\n  bracket : Array Int\n  /-- `values[i]`: the colourings by group number `i`, for each class. -/\n  values : Thunk (Array (Thunk (Array (Array (Nat × Nat)))))\n  /-- The same for the mirror image. -/\n  mirrorValues : Thunk (Array (Thunk (Array (Array (Nat × Nat)))))\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.bracket"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.Link",
+   "ConwayEnumeration.Profile.agree",
+   "ConwayEnumeration.Profile.of",
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Profile.agree",
+  "name": "ConwayEnumeration.Profile.agree",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 327,
+  "endLine": 332,
+  "statement": "def Profile.agree (P Q : Profile) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.bracket",
+   "ConwayEnumeration.mirrorBracket"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Profile.of",
+  "name": "ConwayEnumeration.Profile.of",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 322,
+  "endLine": 323,
+  "statement": "def Profile.of (groups : Array Group) (D : Diagram) : Profile",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.bracket"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Profile.ofBracket",
+  "name": "ConwayEnumeration.Profile.ofBracket",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 314,
+  "endLine": 319,
+  "statement": "def Profile.ofBracket (groups : Array Group) (D : Diagram) (b : Array Int) : Profile",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.Presentation.ofDiagram",
+   "ConwayEnumeration.colourings",
+   "ConwayEnumeration.Diagram.components",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.bracket",
+   "ConwayEnumeration.Diagram.mirror"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot",
+  "name": "ConwayEnumeration.RationalPrimeKnot",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 95,
+  "endLine": 102,
+  "statement": "structure RationalPrimeKnot where\n  /-- Crossing number (minimal positive-CF length sum). -/\n  crossingNumber : Nat\n  /-- Schubert key `(p, q)`. -/\n  key : SchubertKey\n  /-- One positive continued-fraction notation of that crossing number. -/\n  twists : List Nat\n  deriving Repr",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+   "ConwayEnumeration.RationalPrimeKnot.instance_112",
+   "ConwayEnumeration.RationalPrimeKnot.toString",
+   "ConwayEnumeration.countsByCrossing",
+   "ConwayEnumeration.enumerateRationalPrimes",
+   "ConwayEnumeration.twoBridgeMismatches"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+  "name": "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 106,
+  "endLine": 107,
+  "statement": "def conwayNotation (k : RationalPrimeKnot) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.twistsToString",
+   "ConwayEnumeration.Tangle.twists"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.toString"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.instance_112",
+  "name": "ConwayEnumeration.RationalPrimeKnot.instance_112",
+  "kind": "instance",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 112,
+  "endLine": 113,
+  "statement": "instance : ToString RationalPrimeKnot",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.RationalPrimeKnot.toString"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.RationalPrimeKnot.toString",
+  "name": "ConwayEnumeration.RationalPrimeKnot.toString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 109,
+  "endLine": 110,
+  "statement": "def toString (k : RationalPrimeKnot) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.instance_112"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.SchubertKey",
+  "name": "ConwayEnumeration.SchubertKey",
+  "kind": "abbrev",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 45,
+  "endLine": 45,
+  "statement": "abbrev SchubertKey",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.diagramsAt",
+   "ConwayEnumeration.enumerateRationalPrimes",
+   "ConwayEnumeration.mergeKnots",
+   "ConwayEnumeration.schubertKey",
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle",
+  "name": "ConwayEnumeration.Tangle",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 42,
+  "endLine": 52,
+  "statement": "structure Tangle where\n  adj : Array Nat\n  ends : Array Nat\n  /-- The piece of each crossing. -/\n  piece : Array Nat\n  pieces : Nat\n  /-- Conway notation. -/\n  name : Array Token\n  /-- Is the whole tangle one rational piece? -/\n  rational : Bool\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Token"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.algebraic",
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Census.step",
+   "ConwayEnumeration.Tangle.add",
+   "ConwayEnumeration.Tangle.close",
+   "ConwayEnumeration.Tangle.crossing",
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.ramify",
+   "ConwayEnumeration.Tangle.reflect",
+   "ConwayEnumeration.Tangle.rows",
+   "ConwayEnumeration.Tangle.sequences",
+   "ConwayEnumeration.Tangle.shift",
+   "ConwayEnumeration.Tangle.twists",
+   "ConwayEnumeration.Tangle.withCrossings",
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.add",
+  "name": "ConwayEnumeration.Tangle.add",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 85,
+  "endLine": 92,
+  "statement": "def add (t u : Tangle) (merge : Bool) (name : Array Token) : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Token",
+   "ConwayEnumeration.Tangle.shift"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.close",
+  "name": "ConwayEnumeration.Tangle.close",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 156,
+  "endLine": 158,
+  "statement": "def close (t : Tangle) : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.algebraic"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.crossing",
+  "name": "ConwayEnumeration.Tangle.crossing",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 60,
+  "endLine": 66,
+  "statement": "def crossing : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.free"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.ramify",
+   "ConwayEnumeration.Tangle.twists",
+   "ConwayEnumeration.Tangle.withCrossings"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.digit",
+  "name": "ConwayEnumeration.Tangle.digit",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 95,
+  "endLine": 95,
+  "statement": "def digit (k : Nat) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.twists"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.free",
+  "name": "ConwayEnumeration.Tangle.free",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 57,
+  "endLine": 57,
+  "statement": "def free : Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Tangle.crossing",
+   "ConwayEnumeration.Tangle.reflect",
+   "ConwayEnumeration.Tangle.shift"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.mulTwists",
+  "name": "ConwayEnumeration.Tangle.mulTwists",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 110,
+  "endLine": 113,
+  "statement": "def mulTwists (h : Tangle) (k : Nat) : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.reflect",
+   "ConwayEnumeration.Tangle.twists",
+   "ConwayEnumeration.Tangle.digit",
+   "ConwayEnumeration.Tangle.shiftName"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.rows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.ramify",
+  "name": "ConwayEnumeration.Tangle.ramify",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 116,
+  "endLine": 125,
+  "statement": "def ramify (hs : List Tangle) (k : Nat) : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.crossing",
+   "ConwayEnumeration.Tangle.reflect",
+   "ConwayEnumeration.Tangle.shiftName",
+   "ConwayEnumeration.Tangle.twists"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.rows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.reflect",
+  "name": "ConwayEnumeration.Tangle.reflect",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 70,
+  "endLine": 74,
+  "statement": "def reflect (t : Tangle) : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.free",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.ramify",
+   "ConwayEnumeration.Tangle.withCrossings"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.rows",
+  "name": "ConwayEnumeration.Tangle.rows",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 139,
+  "endLine": 148,
+  "statement": "def rows (n : Nat) : Array (Array Tangle)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.twists",
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.sequences",
+   "ConwayEnumeration.Tangle.ramify"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.sequences",
+   "ConwayEnumeration.Tangle.withCrossings",
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.sequences",
+  "name": "ConwayEnumeration.Tangle.sequences",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 128,
+  "endLine": 135,
+  "statement": "partial def sequences (rows : Array (Array Tangle)) (c least : Nat) : List (List Tangle)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle.rows",
+   "ConwayEnumeration.Tangle"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.rows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.shift",
+  "name": "ConwayEnumeration.Tangle.shift",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 77,
+  "endLine": 82,
+  "statement": "def shift (t u : Tangle) (merge : Bool) : Array Nat × Array Nat × Array Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Tangle.free"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Tangle.add"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.shiftName",
+  "name": "ConwayEnumeration.Tangle.shiftName",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 103,
+  "endLine": 107,
+  "statement": "def shiftName (k : Nat) (name : Array Token) : Array Token",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Token"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.ramify"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.twists",
+  "name": "ConwayEnumeration.Tangle.twists",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 98,
+  "endLine": 100,
+  "statement": "def twists (k : Nat) : Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.crossing",
+   "ConwayEnumeration.Tangle.digit"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation",
+   "ConwayEnumeration.Tangle.mulTwists",
+   "ConwayEnumeration.Tangle.ramify",
+   "ConwayEnumeration.Tangle.rows",
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Tangle.withCrossings",
+  "name": "ConwayEnumeration.Tangle.withCrossings",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 151,
+  "endLine": 153,
+  "statement": "def withCrossings (rows : Array (Array Tangle)) (c : Nat) : Array Tangle",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle.rows",
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.crossing",
+   "ConwayEnumeration.Tangle.reflect"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Token",
+  "name": "ConwayEnumeration.Token",
+  "kind": "inductive",
+  "file": "src/ConwayEnumeration/Tangle.lean",
+  "module": "Tangle",
+  "line": 32,
+  "endLine": 38,
+  "statement": "inductive Token where\n  | text (s : String)\n  /-- The place for the sign of a piece. -/\n  | sign (piece : Nat)\n  /-- `k` marks `+` (or `-`) for a piece of `k` crossings that is added to a ramification. -/\n  | marks (piece k : Nat)\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Assembly.algebraic",
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Tangle.add",
+   "ConwayEnumeration.Tangle.shiftName"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.Wirtinger",
+  "name": "ConwayEnumeration.Wirtinger",
+  "kind": "structure",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 148,
+  "endLine": 153,
+  "statement": "structure Wirtinger where\n  over : Nat\n  into : Nat\n  out : Nat\n  positive : Bool\n  deriving Inhabited",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Presentation"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.assemblies",
+  "name": "ConwayEnumeration.assemblies",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 48,
+  "endLine": 67,
+  "statement": "def assemblies (rows : Array (Array Tangle)) (polyhedra : Array (Array Diagram)) (n : Nat) :\n    Array Assembly",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Tangle",
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Assembly",
+   "ConwayEnumeration.Assembly.algebraic",
+   "ConwayEnumeration.Tangle.withCrossings",
+   "ConwayEnumeration.Diagram.size",
+   "ConwayEnumeration.Assembly.substitute",
+   "ConwayEnumeration.polyhedronLabel"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.basicPolyhedra",
+  "name": "ConwayEnumeration.basicPolyhedra",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 60,
+  "endLine": 63,
+  "statement": "def basicPolyhedra (n : Nat) : Array (Array Diagram)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.primeShadows",
+   "ConwayEnumeration.nextShadows"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.betterNotation",
+  "name": "ConwayEnumeration.betterNotation",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 163,
+  "endLine": 166,
+  "statement": "def betterNotation (a b : List Nat) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.listNatLE"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.bracket",
+  "name": "ConwayEnumeration.bracket",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 28,
+  "endLine": 68,
+  "statement": "def bracket (D : Diagram) : Array Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.Profile",
+   "ConwayEnumeration.Profile.agree",
+   "ConwayEnumeration.Profile.of",
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.bracketKey",
+  "name": "ConwayEnumeration.bracketKey",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 290,
+  "endLine": 292,
+  "statement": "def bracketKey (p : Array Int) : Array Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.mirrorBracket",
+   "ConwayEnumeration.lexLT"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addLink",
+   "ConwayEnumeration.Census.addOther",
+   "ConwayEnumeration.Census.find?",
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.census",
+  "name": "ConwayEnumeration.census",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 277,
+  "endLine": 290,
+  "statement": "def census {m : Type → Type} [Monad m] (knotsOnly : Bool) (n : Nat)\n    (report : Nat → Census → m Unit) : m Census",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Census",
+   "ConwayEnumeration.Tangle.rows",
+   "ConwayEnumeration.basicPolyhedra",
+   "ConwayEnumeration.invariantGroups",
+   "ConwayEnumeration.Block",
+   "ConwayEnumeration.Census.step"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.colourings",
+  "name": "ConwayEnumeration.colourings",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 231,
+  "endLine": 268,
+  "statement": "def colourings (P : Presentation) (G : Group) (rep : Nat) (cls : Array Nat) :\n    Array (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Presentation",
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Profile.ofBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.compositionsFrom",
+  "name": "ConwayEnumeration.compositionsFrom",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 118,
+  "endLine": 126,
+  "statement": "partial def compositionsFrom (remaining : Nat) (acc : List Nat) : List (List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.positiveCFSequences"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.countsByCrossing",
+  "name": "ConwayEnumeration.countsByCrossing",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 203,
+  "endLine": 207,
+  "statement": "def countsByCrossing (knots : List RationalPrimeKnot) (lo hi : Nat) :\n    List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.diagramsAt",
+  "name": "ConwayEnumeration.diagramsAt",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 143,
+  "endLine": 150,
+  "statement": "def diagramsAt (n : Nat) : List (SchubertKey × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.positiveCFSequences",
+   "ConwayEnumeration.evalPositiveCF",
+   "ConwayEnumeration.schubertKey"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.enumerateRationalPrimes",
+  "name": "ConwayEnumeration.enumerateRationalPrimes",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 190,
+  "endLine": 200,
+  "statement": "def enumerateRationalPrimes (maxN : Nat) : List RationalPrimeKnot",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List",
+   "List.range"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.mergeKnots",
+   "ConwayEnumeration.diagramsAt",
+   "ConwayEnumeration.listNatLE",
+   "ConwayEnumeration.Tangle.twists"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.evalPositiveCF",
+  "name": "ConwayEnumeration.evalPositiveCF",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 139,
+  "endLine": 140,
+  "statement": "def evalPositiveCF (twists : List Nat) : Option Frac",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Option",
+   "Int.ofNat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Frac",
+   "ConwayEnumeration.Frac.ofContinuedFraction"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedAllPrimeCounts",
+  "name": "ConwayEnumeration.expectedAllPrimeCounts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 222,
+  "endLine": 223,
+  "statement": "def expectedAllPrimeCounts : List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedKnots",
+  "name": "ConwayEnumeration.expectedKnots",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 337,
+  "endLine": 339,
+  "statement": "def expectedKnots : List (Nat × Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedLinks",
+  "name": "ConwayEnumeration.expectedLinks",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 346,
+  "endLine": 348,
+  "statement": "def expectedLinks : List (Nat × Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.expectedTwoBridgeCounts",
+  "name": "ConwayEnumeration.expectedTwoBridgeCounts",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 210,
+  "endLine": 211,
+  "statement": "def expectedTwoBridgeCounts : List (Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.twoBridgeMismatches"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.flypeClass",
+  "name": "ConwayEnumeration.flypeClass",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 70,
+  "endLine": 84,
+  "statement": "def flypeClass (D : Diagram) : Array (Array Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.code",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.hopfShadow",
+  "name": "ConwayEnumeration.hopfShadow",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 51,
+  "endLine": 51,
+  "statement": "def hopfShadow : Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.primeShadows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.invariantGroups",
+  "name": "ConwayEnumeration.invariantGroups",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 272,
+  "endLine": 273,
+  "statement": "def invariantGroups : Array Group",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [],
+  "meaningDeps": [
+   "ConwayEnumeration.Group",
+   "ConwayEnumeration.Group.psl2",
+   "ConwayEnumeration.Group.symmetric"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.identify",
+   "ConwayEnumeration.census"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.lexLT",
+  "name": "ConwayEnumeration.lexLT",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 276,
+  "endLine": 280,
+  "statement": "def lexLT (a b : Array Int) : Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Bool"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.bracketKey"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.listNatLE",
+  "name": "ConwayEnumeration.listNatLE",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 153,
+  "endLine": 160,
+  "statement": "def listNatLE : List Nat → List Nat → Bool",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat",
+   "Bool"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.betterNotation",
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.mergeKnots",
+  "name": "ConwayEnumeration.mergeKnots",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 184,
+  "endLine": 187,
+  "statement": "def mergeKnots (acc : List (SchubertKey × Nat × List Nat))\n    (n : Nat) (diags : List (SchubertKey × List Nat)) :\n    List (SchubertKey × Nat × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.upsertKnot"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.enumerateRationalPrimes"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.mirrorBracket",
+  "name": "ConwayEnumeration.mirrorBracket",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 287,
+  "endLine": 287,
+  "statement": "def mirrorBracket (p : Array Int) : Array Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.normalizeSign"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.products",
+   "ConwayEnumeration.Profile.agree",
+   "ConwayEnumeration.bracketKey"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.moveClass",
+  "name": "ConwayEnumeration.moveClass",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 89,
+  "endLine": 106,
+  "statement": "def moveClass (D : Diagram) : Option (Array (Array Nat))",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.code",
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.step"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.natEgcd",
+  "name": "ConwayEnumeration.natEgcd",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 48,
+  "endLine": 52,
+  "statement": "partial def natEgcd (a b : Nat) : Nat × Int × Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Int"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.natModInv"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.natModInv",
+  "name": "ConwayEnumeration.natModInv",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 55,
+  "endLine": 62,
+  "statement": "def natModInv (a p : Nat) : Option Nat",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "Option",
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.natEgcd"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.schubertKey"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.nextShadows",
+  "name": "ConwayEnumeration.nextShadows",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 33,
+  "endLine": 48,
+  "statement": "def nextShadows (shadows : Array Diagram) (keep : Diagram → Bool := fun _ => true) :\n    Array Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Bool",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.basicPolyhedra",
+   "ConwayEnumeration.primeShadows"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.normalizeSign",
+  "name": "ConwayEnumeration.normalizeSign",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 283,
+  "endLine": 284,
+  "statement": "def normalizeSign (p : Array Int) : Array Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.products",
+   "ConwayEnumeration.mirrorBracket"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.parseNamedPD",
+  "name": "ConwayEnumeration.parseNamedPD",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Census.lean",
+  "module": "Census",
+  "line": 304,
+  "endLine": 309,
+  "statement": "def parseNamedPD (line : String) : String × Option Diagram",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Option"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.Diagram.ofPD"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.matchLines"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.polyMul",
+  "name": "ConwayEnumeration.polyMul",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Invariant.lean",
+  "module": "Invariant",
+  "line": 295,
+  "endLine": 299,
+  "statement": "def polyMul (p q : Array Int) : Array Int",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram.size"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.Census.addSplits",
+   "ConwayEnumeration.Census.products"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.polyhedronLabel",
+  "name": "ConwayEnumeration.polyhedronLabel",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 67,
+  "endLine": 68,
+  "statement": "def polyhedronLabel (c i : Nat) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List.replicate"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.assemblies"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.positiveCFSequences",
+  "name": "ConwayEnumeration.positiveCFSequences",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 129,
+  "endLine": 136,
+  "statement": "def positiveCFSequences (n : Nat) : List (List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.compositionsFrom"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.primeShadows",
+  "name": "ConwayEnumeration.primeShadows",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/Polyhedron.lean",
+  "module": "Polyhedron",
+  "line": 54,
+  "endLine": 57,
+  "statement": "def primeShadows (n : Nat) : Array (Array Diagram)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.Diagram",
+   "ConwayEnumeration.hopfShadow",
+   "ConwayEnumeration.nextShadows"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.basicPolyhedra"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.schubertKey",
+  "name": "ConwayEnumeration.schubertKey",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 66,
+  "endLine": 86,
+  "statement": "def schubertKey (num : Int) (den : Nat) : Option SchubertKey",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "Int",
+   "Nat",
+   "Option",
+   "Nat.gcd",
+   "List"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.natModInv"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.diagramsAt"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.twistsToString",
+  "name": "ConwayEnumeration.twistsToString",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 91,
+  "endLine": 92,
+  "statement": "def twistsToString (twists : List Nat) : String",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.RationalPrimeKnot.conwayNotation"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.twoBridgeMismatches",
+  "name": "ConwayEnumeration.twoBridgeMismatches",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 215,
+  "endLine": 219,
+  "statement": "def twoBridgeMismatches (knots : List RationalPrimeKnot) (maxN : Nat) :\n    List (Nat × Nat × Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.RationalPrimeKnot",
+   "ConwayEnumeration.expectedTwoBridgeCounts"
+  ],
+  "proofDeps": [],
+  "usedBy": [],
+  "depth": null,
+  "extracted": false
+ },
+ {
+  "id": "ConwayEnumeration.upsertKnot",
+  "name": "ConwayEnumeration.upsertKnot",
+  "kind": "def",
+  "file": "src/ConwayEnumeration/RationalKnot.lean",
+  "module": "RationalKnot",
+  "line": 169,
+  "endLine": 181,
+  "statement": "def upsertKnot (acc : List (SchubertKey × Nat × List Nat))\n    (key : SchubertKey) (n : Nat) (seq : List Nat) :\n    List (SchubertKey × Nat × List Nat)",
+  "variables": [],
+  "truncated": false,
+  "mathlib": [
+   "List",
+   "Nat"
+  ],
+  "meaningDeps": [
+   "ConwayEnumeration.SchubertKey",
+   "ConwayEnumeration.betterNotation"
+  ],
+  "proofDeps": [],
+  "usedBy": [
+   "ConwayEnumeration.mergeKnots"
+  ],
+  "depth": null,
+  "extracted": false
+ },
+ {
   "id": "Crossing",
   "name": "RationalTangles.Crossing",
   "kind": "structure",
