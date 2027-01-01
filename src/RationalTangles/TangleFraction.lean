@@ -11,7 +11,7 @@ import RationalTangles.ContinuedFractionForm
 # Fraction of a rational tangle
 
 The fraction `F(T)` is the ordinary-arithmetic evaluation of a twist-form
-expression, with tangle product interpreted as `x * y := 1 / (1/x + y)` and
+expression, with tangle product interpreted as `x * y := 1 / (1/x + 1/y)` and
 `F([∞]) = ∞ = 1/0` (Kauffman–Lambropoulou Definition 8). By Remark 6, if
 `T = [[a₁], …, [aₙ]]` then `F(T) = [a₁, …, aₙ]`, so the same quantity is
 the value of the corresponding `ArithmeticCF`.
@@ -35,7 +35,7 @@ def fraction : TwistExpr → CFValue
   | addRight e s => e.fraction.add s.cfValue
   | addLeft e s => s.cfValue.add e.fraction
   | mulBottom e s => (e.fraction.inv.add s.cfValue).inv
-  | mulTop e s => (s.cfValue.inv.add e.fraction).inv
+  | mulTop e s => (s.cfValue.inv.add e.fraction.inv).inv
 
 end TwistExpr
 
